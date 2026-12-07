@@ -2,7 +2,7 @@
 
 Native Android-App für den Altgriechisch-Deklinationstrainer. Die Logik (Filter, Fehlergewichtung, Antwortprüfung inkl. Akzente/Artikel, Statistik) ist in Dart implementiert.
 
-Lizenz: GNU GPL v3.0 (siehe `LICENSE` im Repo-Root). Nur Open-Source-Abhängigkeiten (Flutter SDK, `shared_preferences`).
+Lizenz: GNU GPL v3.0 (siehe `LICENSE` im Repo-Root). Nur Open-Source-Abhängigkeiten (Flutter SDK, `shared_preferences`, `package_info_plus`).
 
 ## Screenshots
 
@@ -14,8 +14,8 @@ Lizenz: GNU GPL v3.0 (siehe `LICENSE` im Repo-Root). Nur Open-Source-Abhängigke
 
 ## Voraussetzungen
 
-- Flutter SDK (z. B. `brew install --cask flutter`)
-- Android SDK + **Java 17** (AGP 8.x)
+- Flutter SDK **3.50.1** (siehe `.flutter-version`, z. B. `brew install --cask flutter`)
+- Android SDK + **JDK 17 oder neuer** (empfohlen: JDK 21; AGP 9.x / Gradle 9.5.1)
 - Application-ID: `com.tioannidis.ancientgreektrainer`
 
 ## Start
@@ -134,6 +134,10 @@ Fehlende Übersetzungen fallen automatisch auf die Template-Sprache Englisch zur
   Flutter-`supportedLocales` passen.
 - Flutter: `supportedLocales` wird aus den ARB-Dateien generiert; `en` ist als
   Fallback zuerst gelistet.
+- Flutter-Version: `.flutter-version` pinnt **3.50.1**. F-Droid-Rezepte sollten
+  diese Version auschecken (z. B.
+  `git -C $$flutter$$ checkout -f $(cat .flutter-version)`), damit reproduzierbar
+  mit derselben Flutter-Version gebaut wird.
 
 Quellen: [F-Droid – Descriptions, Graphics and Screenshots](https://f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots/),
 [F-Droid – Submitting Guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/).
