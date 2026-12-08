@@ -126,6 +126,59 @@ void main() {
     });
   });
 
+  group('Umgekehrter Modus', () {
+    test('validCombos: ἔργον (Nom. Sg.) = Nom/Akk/Vok Sg.', () {
+      final ergon = catalog.nouns.firstWhere((n) => n.lemma == 'ἔργον');
+      expect(
+        validCombos(ergon, GramNumber.sg, GramCase.nom),
+        [
+          (GramNumber.sg, GramCase.nom),
+          (GramNumber.sg, GramCase.acc),
+          (GramNumber.sg, GramCase.voc),
+        ],
+      );
+    });
+
+    test('validCombos: ψυχή (Nom. Sg.) = Nom/Vok Sg.', () {
+      final psy = catalog.nouns.firstWhere((n) => n.lemma == 'ψυχή');
+      expect(
+        validCombos(psy, GramNumber.sg, GramCase.nom),
+        [(GramNumber.sg, GramCase.nom), (GramNumber.sg, GramCase.voc)],
+      );
+    });
+
+    test('validCombos: eindeutige Form hat genau eine Kombination', () {
+      final psy = catalog.nouns.firstWhere((n) => n.lemma == 'ψυχή');
+      expect(validCombos(psy, GramNumber.sg, GramCase.gen),
+          [(GramNumber.sg, GramCase.gen)]);
+      expect(validCombos(psy, GramNumber.pl, GramCase.dat),
+          [(GramNumber.pl, GramCase.dat)]);
+    });
+
+    test('gradeReverse: Vok. Pl. gilt für λόγοι als richtig', () {
+      final logos = catalog.nouns.firstWhere((n) => n.lemma == 'λόγος');
+      expect(
+        gradeReverse(logos, GramNumber.pl, GramCase.nom,
+            GramNumber.pl, GramCase.voc, GramGender.m),
+        GradeResult.correct,
+      );
+      expect(
+        gradeReverse(logos, GramNumber.pl, GramCase.nom,
+            GramNumber.pl, GramCase.dat, GramGender.m),
+        GradeResult.wrong,
+      );
+    });
+
+    test('gradeReverse: falsches Genus ist falsch', () {
+      final logos = catalog.nouns.firstWhere((n) => n.lemma == 'λόγος');
+      expect(
+        gradeReverse(logos, GramNumber.pl, GramCase.nom,
+            GramNumber.pl, GramCase.nom, GramGender.f),
+        GradeResult.wrong,
+      );
+    });
+  });
+
   group('settings', () {
     test('Sprache ist standardmäßig System und wird gespeichert', () {
       final s = AppSettings();
@@ -142,6 +195,13 @@ void main() {
       final back = AppSettings.fromJson({'language': 'fr'});
       expect(back.language, systemLanguageCode);
       expect(back.locale, isNull);
+    });
+
+    test('reverseMode ist standardmäßig aus und wird gespeichert', () {
+      final fresh = AppSettings.fromJson(<String, dynamic>{});
+      expect(fresh.reverseMode, isFalse);
+      final s = AppSettings()..reverseMode = true;
+      expect(AppSettings.fromJson(s.toJson()).reverseMode, isTrue);
     });
   });
 

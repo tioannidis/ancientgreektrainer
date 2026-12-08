@@ -13,13 +13,15 @@ NounCatalog loadCatalog() => NounCatalog.fromJson(
           as Map<String, dynamic>,
     );
 
-Future<TrainerApp> buildApp({String language = 'de'}) async {
+Future<TrainerApp> buildApp({String language = 'de', bool reverse = false}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   final service = PrefsService(prefs);
   return TrainerApp(
     service: service,
-    settings: service.loadSettings()..language = language,
+    settings: service.loadSettings()
+      ..language = language
+      ..reverseMode = reverse,
     catalog: loadCatalog(),
     appVersion: '1.0.0',
   );
@@ -91,6 +93,41 @@ void main() {
     await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsWidgets);
+  });
+
+  testWidgets('Umgekehrter Modus: Form per Chips bestimmen', (tester) async {
+    await tester.pumpWidget(await buildApp(reverse: true));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bestimme Kasus'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.byIcon(Icons.swap_horiz), findsOneWidget);
+    await tester.tap(find.text('Nom.'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Singular'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('maskulin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Prüfen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nächstes Wort →'), findsOneWidget);
+    expect(find.text('Prüfen'), findsNothing);
+    await tester.tap(find.text('Nächstes Wort →'));
+    await tester.pumpAndSettle();
+    expect(find.text('Prüfen'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+  });
+
+  testWidgets('Umgekehrter Modus per Icon in der Übungskarte umschalten', (tester) async {
+    await tester.pumpWidget(await buildApp());
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.swap_horiz));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.textContaining('Bestimme Kasus'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.swap_horiz));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   testWidgets('Statistik zurücksetzen verlangt Bestätigung', (tester) async {

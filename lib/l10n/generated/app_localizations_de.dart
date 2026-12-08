@@ -67,6 +67,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get plural => 'Plural';
 
   @override
+  String get reverseTooltip => 'Umgekehrter Modus umschalten';
+
+  @override
+  String get reversePrompt => 'Bestimme Kasus, Numerus und Geschlecht:';
+
+  @override
+  String get or => 'oder';
+
+  @override
   String get insertLemma => 'Lemma einfügen';
 
   @override

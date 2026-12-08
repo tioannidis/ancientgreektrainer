@@ -1,6 +1,6 @@
 # Erweiterungsideen – Ancient Greek Trainer
 
-Stand: 2026-12-07
+Stand: 2026-12-08
 
 ## Ausgangslage
 
@@ -24,7 +24,7 @@ Statistik mit Streak, Paradigma-Anzeige, griechischer Bildschirmtastatur und DE/
 | Idee | Kurzbeschreibung | Aufwand | Status |
 |---|---|---|---|
 | Spaced Repetition | SM-2 oder Leitner pro Lemma/Kasus statt nur Fehlergewichtung; Felder `nextDue`, `interval`, `ease` | mittel | offen |
-| Umgekehrter Modus | Form gegeben → Kasus/Numerus/Geschlecht bestimmen (statt Lemma → Form) | klein | offen |
+| Umgekehrter Modus | Form gegeben → Kasus/Numerus/Geschlecht bestimmen (statt Lemma → Form) | klein | umgesetzt |
 | Multiple Choice | 4 Antwortoptionen pro Frage, gut für unterwegs | klein–mittel | offen |
 | Strenger Akzent-Modus | Schalter: Akzente zwingend, „partial" entfällt | klein | offen |
 | Zeitdruck-Modus | Optionaler Timer pro Frage mit Bonus für Schnelligkeit | klein | offen |

@@ -67,6 +67,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plural => 'Plural';
 
   @override
+  String get reverseTooltip => 'Toggle reverse mode';
+
+  @override
+  String get reversePrompt => 'Determine case, number and gender:';
+
+  @override
+  String get or => 'or';
+
+  @override
   String get insertLemma => 'Insert lemma';
 
   @override

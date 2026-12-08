@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../models/noun.dart';
+import 'grading.dart';
 
 class Question {
   final Noun noun;
@@ -61,4 +62,30 @@ Question pickNext({
     );
   }
   throw StateError('no valid form found for noun $noun');
+}
+
+List<(GramNumber, GramCase)> validCombos(
+    Noun noun, GramNumber number, GramCase gramCase) {
+  final target = noun.form(number, gramCase);
+  if (target == null || target.isEmpty) return const [];
+  return [
+    for (final n in GramNumber.values)
+      for (final c in GramCase.values)
+        if (noun.form(n, c) == target) (n, c),
+  ];
+}
+
+GradeResult gradeReverse(
+  Noun noun,
+  GramNumber number,
+  GramCase gramCase,
+  GramNumber chosenNumber,
+  GramCase chosenCase,
+  GramGender chosenGender,
+) {
+  if (chosenGender != noun.gender) return GradeResult.wrong;
+  for (final (n, c) in validCombos(noun, number, gramCase)) {
+    if (n == chosenNumber && c == chosenCase) return GradeResult.correct;
+  }
+  return GradeResult.wrong;
 }
