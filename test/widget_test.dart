@@ -111,6 +111,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nächstes Wort →'), findsOneWidget);
     expect(find.text('Prüfen'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Nächstes Wort →'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Nächstes Wort →'));
     await tester.pumpAndSettle();
     expect(find.text('Prüfen'), findsOneWidget);
