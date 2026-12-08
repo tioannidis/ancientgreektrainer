@@ -44,8 +44,13 @@ class QuizPageState extends State<QuizPage> {
   final TextEditingController input = TextEditingController();
   final FocusNode inputFocus = FocusNode();
   final FocusNode keysFocus = FocusNode();
+  GramCase? selCase;
+  GramNumber? selNumber;
+  GramGender? selGender;
 
   bool get answered => gradeResult != null || skipped;
+  bool get _reverseComplete =>
+      selCase != null && selNumber != null && selGender != null;
 
   @override
   void initState() {
@@ -83,6 +88,20 @@ class QuizPageState extends State<QuizPage> {
     widget.prefs.saveErrors(errorCounts);
   }
 
+  void _toggleReverse() {
+    setState(() {
+      widget.settings.reverseMode = !widget.settings.reverseMode;
+      gradeResult = null;
+      skipped = false;
+      showParadigm = false;
+      input.clear();
+      selCase = null;
+      selNumber = null;
+      selGender = null;
+    });
+    widget.prefs.saveSettings(widget.settings);
+  }
+
   void _next() {
     setState(() {
       question = pickNext(
@@ -97,14 +116,27 @@ class QuizPageState extends State<QuizPage> {
       gradeResult = null;
       skipped = false;
       showParadigm = false;
+      selCase = null;
+      selNumber = null;
+      selGender = null;
     });
   }
 
   void _check() {
-    final v = input.text.trim();
     final q = question;
-    if (v.isEmpty || q == null) return;
-    final r = grade(v, q.correctAnswer);
+    if (q == null) return;
+    final GradeResult r;
+    if (widget.settings.reverseMode) {
+      final c = selCase;
+      final n = selNumber;
+      final g = selGender;
+      if (c == null || n == null || g == null) return;
+      r = gradeReverse(q.noun, q.number, q.gramCase, n, c, g);
+    } else {
+      final v = input.text.trim();
+      if (v.isEmpty) return;
+      r = grade(v, q.correctAnswer);
+    }
     applyGrade(stats, errorCounts, q.noun.lemma, r);
     setState(() => gradeResult = r);
     _persist();
@@ -205,26 +237,50 @@ class QuizPageState extends State<QuizPage> {
     );
   }
 
+  String _reverseAnswerText(Question q) {
+    final l10n = AppLocalizations.of(context);
+    final combos = validCombos(q.noun, q.number, q.gramCase);
+    final nums = <GramNumber>[];
+    for (final (n, _) in combos) {
+      if (!nums.contains(n)) nums.add(n);
+    }
+    final String comboText;
+    if (nums.length == 1) {
+      final names = [
+        for (final (_, c) in combos) caseName(l10n, c),
+      ].join(' ${l10n.or} ');
+      comboText = '$names ${numberName(l10n, nums.first)}';
+    } else {
+      comboText = [
+        for (final (n, c) in combos)
+          '${caseName(l10n, c)} ${numberName(l10n, n)}',
+      ].join(' ${l10n.or} ');
+    }
+    final lemma = '${genderArticle[q.noun.gender]} ${q.noun.lemma}';
+    return '$comboText ${genderName(l10n, q.noun.gender)} ($lemma)';
+  }
+
   Widget _feedback(ColorScheme cs) {
     final q = question;
     if (q == null) return const SizedBox.shrink();
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
+    final answer =
+        widget.settings.reverseMode ? _reverseAnswerText(q) : q.correctAnswer;
     if (gradeResult == GradeResult.correct) {
-      return _feedbackBox(l10n.feedbackCorrect(q.correctAnswer),
+      return _feedbackBox(l10n.feedbackCorrect(answer),
           isDark ? AppTheme.correctDark : AppTheme.correctLight);
     }
     if (gradeResult == GradeResult.partial) {
-      return _feedbackBox(l10n.feedbackPartial(q.correctAnswer),
+      return _feedbackBox(l10n.feedbackPartial(answer),
           isDark ? AppTheme.goldDark : AppTheme.goldLight);
     }
     if (gradeResult == GradeResult.wrong) {
-      return _feedbackBox(l10n.feedbackWrong(q.correctAnswer),
+      return _feedbackBox(l10n.feedbackWrong(answer),
           isDark ? AppTheme.wrongDark : AppTheme.wrongLight);
     }
     if (skipped) {
-      return _feedbackBox(
-          l10n.feedbackSkipped(q.correctAnswer), cs.onSurfaceVariant);
+      return _feedbackBox(l10n.feedbackSkipped(answer), cs.onSurfaceVariant);
     }
     return const SizedBox.shrink();
   }
@@ -306,7 +362,53 @@ class QuizPageState extends State<QuizPage> {
     );
   }
 
-  Widget _card(BuildContext context, Question q) {
+  Widget _card(BuildContext context, Question q) =>
+      widget.settings.reverseMode ? _reverseCard(q) : _forwardCard(context, q);
+
+  Widget _cardHeader(ColorScheme cs, String label) {
+    final l10n = AppLocalizations.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Text(label,
+              style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+        ),
+        IconButton(
+          icon: const Icon(Icons.swap_horiz),
+          tooltip: l10n.reverseTooltip,
+          onPressed: _toggleReverse,
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _answeredSection(ColorScheme cs) {
+    final l10n = AppLocalizations.of(context);
+    return [
+      const SizedBox(height: 12),
+      _feedback(cs),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () => setState(() => showParadigm = !showParadigm),
+              child: Text(showParadigm ? l10n.hideTable : l10n.fullDeclension),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: FilledButton(
+              onPressed: _next,
+              child: Text(l10n.nextWord),
+            ),
+          ),
+        ],
+      ),
+    ];
+  }
+
+  Widget _forwardCard(BuildContext context, Question q) {
     final cs = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
     final languageCode = Localizations.localeOf(context).languageCode;
@@ -321,8 +423,7 @@ class QuizPageState extends State<QuizPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('$declLabel · ${genderName(l10n, noun.gender)}',
-                style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+            _cardHeader(cs, '$declLabel · ${genderName(l10n, noun.gender)}'),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -384,28 +485,86 @@ class QuizPageState extends State<QuizPage> {
                 child: TextButton(onPressed: _skip, child: Text(l10n.skip)),
               ),
             ],
-            if (answered) ...[
-              const SizedBox(height: 12),
-              _feedback(cs),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => setState(() => showParadigm = !showParadigm),
-                      child: Text(showParadigm ? l10n.hideTable : l10n.fullDeclension),
-                    ),
+            if (answered) ..._answeredSection(cs),
+            if (showParadigm) _paradigm(q),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _reverseCard(Question q) {
+    final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final noun = q.noun;
+    final form = noun.form(q.number, q.gramCase) ?? '';
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _cardHeader(cs, '»${noun.meaningFor(languageCode)}«'),
+            const SizedBox(height: 8),
+            Text(form,
+                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 12),
+            Text(l10n.reversePrompt, style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final c in GramCase.values)
+                  ChoiceChip(
+                    label: Text(caseAbbr(l10n, c)),
+                    selected: selCase == c,
+                    onSelected: answered
+                        ? null
+                        : (v) => setState(() => selCase = v ? c : null),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: _next,
-                      child: Text(l10n.nextWord),
-                    ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            SegmentedButton<GramNumber>(
+              emptySelectionAllowed: true,
+              segments: [
+                ButtonSegment(value: GramNumber.sg, label: Text(l10n.singular)),
+                ButtonSegment(value: GramNumber.pl, label: Text(l10n.plural)),
+              ],
+              selected: {if (selNumber != null) selNumber!},
+              onSelectionChanged: answered
+                  ? null
+                  : (sel) => setState(() => selNumber = sel.first),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final g in GramGender.values)
+                  ChoiceChip(
+                    label: Text(genderName(l10n, g)),
+                    selected: selGender == g,
+                    onSelected: answered
+                        ? null
+                        : (v) => setState(() => selGender = v ? g : null),
                   ),
-                ],
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (!answered)
+              FilledButton(
+                onPressed: _reverseComplete ? _check : null,
+                child: Text(l10n.check),
+              ),
+            if (!answered) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(onPressed: _skip, child: Text(l10n.skip)),
               ),
             ],
+            if (answered) ..._answeredSection(cs),
             if (showParadigm) _paradigm(q),
           ],
         ),

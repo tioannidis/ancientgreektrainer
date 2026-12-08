@@ -194,6 +194,24 @@ abstract class AppLocalizations {
   /// **'Plural'**
   String get plural;
 
+  /// No description provided for @reverseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle reverse mode'**
+  String get reverseTooltip;
+
+  /// No description provided for @reversePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Determine case, number and gender:'**
+  String get reversePrompt;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
+
   /// No description provided for @insertLemma.
   ///
   /// In en, this message translates to:

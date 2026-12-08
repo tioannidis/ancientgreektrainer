@@ -8,6 +8,7 @@ class AppSettings {
   List<GramCase> selectedCases;
   bool includeArticle;
   bool showFullKeyboard;
+  bool reverseMode;
   ThemeMode themeMode;
   String language;
 
@@ -16,6 +17,7 @@ class AppSettings {
     List<GramCase>? selectedCases,
     this.includeArticle = false,
     this.showFullKeyboard = false,
+    this.reverseMode = false,
     this.themeMode = ThemeMode.dark,
     this.language = systemLanguageCode,
   })  : selectedDecl = selectedDecl ?? {'1', '2', '3'},
@@ -45,6 +47,7 @@ class AppSettings {
         'selectedCases': selectedCases.map((c) => c.id).toList(),
         'includeArticle': includeArticle,
         'showFullKeyboard': showFullKeyboard,
+        'reverseMode': reverseMode,
         'themeMode': themeMode.name,
         'language': language,
       };
@@ -71,6 +74,7 @@ class AppSettings {
           GramCase.values.toList(),
       includeArticle: j['includeArticle'] as bool? ?? false,
       showFullKeyboard: j['showFullKeyboard'] as bool? ?? false,
+      reverseMode: j['reverseMode'] as bool? ?? false,
       themeMode: themeMode,
       language: normalizeLanguageSetting(j['language'] as String?),
     );
