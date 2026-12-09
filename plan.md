@@ -44,7 +44,7 @@ Statistik mit Streak, Paradigma-Anzeige, griechischer Bildschirmtastatur und DE/
 
 | Idee | Kurzbeschreibung | Aufwand | Status |
 |---|---|---|---|
-| Vokabelliste/Browser | Alle Wörter durchsuchbar mit Paradigma-Ansicht, nur UI über vorhandenem Katalog | klein | offen |
+| Vokabelliste/Browser | Alle Wörter durchsuchbar mit Paradigma-Ansicht, nur UI über vorhandenem Katalog | klein | umgesetzt |
 | Eigene Wortlisten | Benutzerdefinierte Vokabeln anlegen + JSON Import/Export (auch Statistik-Backup) | mittel | offen |
 | Text-to-Speech | `flutter_tts` mit griechischer Stimme für Aussprache | klein | offen |
 | Autocomplete bei Eingabe | Formvorschläge ab erstem Buchstaben | klein–mittel | offen |

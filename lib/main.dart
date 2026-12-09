@@ -9,6 +9,7 @@ import 'l10n/generated/app_localizations.dart';
 import 'models/noun.dart';
 import 'pages/quiz_page.dart';
 import 'pages/settings_page.dart';
+import 'pages/vocab_page.dart';
 import 'settings/app_settings.dart';
 import 'storage/prefs.dart';
 import 'theme/app_theme.dart';
@@ -85,6 +86,12 @@ class TrainerAppState extends State<TrainerApp> {
     });
   }
 
+  void _openVocab() {
+    navigatorKey.currentState?.push(
+      MaterialPageRoute(builder: (_) => VocabPage(catalog: widget.catalog)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -103,6 +110,7 @@ class TrainerAppState extends State<TrainerApp> {
         prefs: widget.service,
         settings: settings,
         onOpenSettings: _openSettings,
+        onOpenVocab: _openVocab,
         appVersion: widget.appVersion,
       ),
     );
