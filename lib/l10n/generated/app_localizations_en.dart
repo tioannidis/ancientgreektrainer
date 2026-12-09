@@ -143,6 +143,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get articleToggle => 'Ask for article';
 
   @override
+  String get strictAccentsToggle => 'Strict accents';
+
+  @override
+  String get strictAccentsSubtitle => 'Wrong accents count as wrong answers';
+
+  @override
   String get fullKeyboardToggle => 'Full Greek keyboard';
 
   @override

@@ -95,6 +95,8 @@
   },
   "casesSection": "Cases",
   "articleToggle": "Ask for article",
+  "strictAccentsToggle": "Strict accents",
+  "strictAccentsSubtitle": "Wrong accents count as wrong answers",
   "fullKeyboardToggle": "Full Greek keyboard",
   "themeSection": "Theme",
   "themeDark": "Dark",

@@ -26,7 +26,7 @@ Statistik mit Streak, Paradigma-Anzeige, griechischer Bildschirmtastatur und DE/
 | Spaced Repetition | SM-2 oder Leitner pro Lemma/Kasus statt nur Fehlergewichtung; Felder `nextDue`, `interval`, `ease` | mittel | offen |
 | Umgekehrter Modus | Form gegeben → Kasus/Numerus/Geschlecht bestimmen (statt Lemma → Form) | klein | umgesetzt |
 | Multiple Choice | 4 Antwortoptionen pro Frage, gut für unterwegs | klein–mittel | offen |
-| Strenger Akzent-Modus | Schalter: Akzente zwingend, „partial" entfällt | klein | offen |
+| Strenger Akzent-Modus | Schalter: Akzente zwingend, „partial" entfällt | klein | umgesetzt |
 | Zeitdruck-Modus | Optionaler Timer pro Frage mit Bonus für Schnelligkeit | klein | offen |
 | Schwachstellen-Training | Filter: nur Lemmas mit höchsten errorCounts üben | klein | offen |
 

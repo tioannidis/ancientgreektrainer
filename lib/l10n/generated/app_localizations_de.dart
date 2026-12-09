@@ -134,6 +134,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get articleToggle => 'Artikel mit abfragen';
 
   @override
+  String get strictAccentsToggle => 'Strenge Akzente';
+
+  @override
+  String get strictAccentsSubtitle => 'Falsche Betonung zählt als Fehler';
+
+  @override
   String get fullKeyboardToggle => 'Griechische Volltastatur';
 
   @override
