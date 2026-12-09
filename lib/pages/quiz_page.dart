@@ -18,6 +18,7 @@ class QuizPage extends StatefulWidget {
   final PrefsService prefs;
   final AppSettings settings;
   final VoidCallback onOpenSettings;
+  final VoidCallback onOpenVocab;
   final String appVersion;
 
   const QuizPage({
@@ -26,6 +27,7 @@ class QuizPage extends StatefulWidget {
     required this.prefs,
     required this.settings,
     required this.onOpenSettings,
+    required this.onOpenVocab,
     required this.appVersion,
   });
 
@@ -594,6 +596,11 @@ class QuizPageState extends State<QuizPage> {
             ],
           ),
           actions: [
+            IconButton(
+              icon: const Icon(Icons.menu_book),
+              tooltip: l10n.vocabTooltip,
+              onPressed: widget.onOpenVocab,
+            ),
             IconButton(
               icon: const Icon(Icons.settings),
               tooltip: l10n.settingsTooltip,

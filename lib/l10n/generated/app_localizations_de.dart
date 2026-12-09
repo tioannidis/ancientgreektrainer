@@ -105,6 +105,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get withArticleSuffix => ' (mit Artikel)';
 
   @override
+  String get vocabTooltip => 'Wortschatz';
+
+  @override
+  String get vocabTitle => 'Wortschatz';
+
+  @override
+  String get searchHint => 'Lemma, Bedeutung oder Form suchen…';
+
+  @override
+  String get noResults => 'Keine Treffer';
+
+  @override
   String get settingsTitle => 'Einstellungen';
 
   @override

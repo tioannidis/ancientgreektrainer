@@ -155,4 +155,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Statistik zurücksetzen?'), findsNothing);
   });
+
+  testWidgets('Wortschatz: Paradigma-Tabelle über ExpansionTile', (tester) async {
+    await tester.pumpWidget(await buildApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.menu_book));
+    await tester.pumpAndSettle();
+    expect(find.text('Wortschatz'), findsOneWidget);
+    await tester.tap(find.text('ἡ ψυχή'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nom.'), findsWidgets);
+    expect(find.text('τῇ ψυχῇ'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Deklinationstrainer'), findsOneWidget);
+  });
+
+  testWidgets('Wortschatz-Suche: Form ohne Akzent findet Wort', (tester) async {
+    await tester.pumpWidget(await buildApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.menu_book));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ψυχαις');
+    await tester.pumpAndSettle();
+    expect(find.text('ἡ ψυχή'), findsOneWidget);
+    expect(find.text('ἡ ἀρχή'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'xyzq');
+    await tester.pumpAndSettle();
+    expect(find.text('Keine Treffer'), findsOneWidget);
+  });
 }

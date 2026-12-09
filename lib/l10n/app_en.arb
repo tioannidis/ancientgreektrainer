@@ -79,6 +79,10 @@
     }
   },
   "withArticleSuffix": " (with article)",
+  "vocabTooltip": "Vocabulary",
+  "vocabTitle": "Vocabulary",
+  "searchHint": "Search lemma, meaning or form…",
+  "noResults": "No matches",
   "settingsTitle": "Settings",
   "declensionsSection": "Declensions",
   "declChip": "{n, select, 1{1st decl.} 2{2nd decl.} 3{3rd decl.} other{{n}. decl.}}",

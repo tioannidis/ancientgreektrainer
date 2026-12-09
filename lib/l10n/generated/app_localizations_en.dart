@@ -105,6 +105,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withArticleSuffix => ' (with article)';
 
   @override
+  String get vocabTooltip => 'Vocabulary';
+
+  @override
+  String get vocabTitle => 'Vocabulary';
+
+  @override
+  String get searchHint => 'Search lemma, meaning or form…';
+
+  @override
+  String get noResults => 'No matches';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
