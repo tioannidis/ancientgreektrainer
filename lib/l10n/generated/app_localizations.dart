@@ -149,6 +149,36 @@ abstract class AppLocalizations {
   /// **'Skipped'**
   String get statsSkipped;
 
+  /// No description provided for @statsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed statistics'**
+  String get statsDetailTitle;
+
+  /// No description provided for @statsByTypeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'By declension type'**
+  String get statsByTypeSection;
+
+  /// No description provided for @statsHistorySection.
+  ///
+  /// In en, this message translates to:
+  /// **'History · last 30 days'**
+  String get statsHistorySection;
+
+  /// No description provided for @statsAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} answers'**
+  String statsAnswers(int count);
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet – answer a few questions first.'**
+  String get statsEmpty;
+
   /// No description provided for @feedbackCorrect.
   ///
   /// In en, this message translates to:

@@ -12,6 +12,7 @@ import '../settings/app_settings.dart';
 import '../storage/prefs.dart';
 import '../theme/app_theme.dart';
 import '../widgets/greek_keyboard.dart';
+import '../widgets/stats_detail_sheet.dart';
 
 class QuizPage extends StatefulWidget {
   final NounCatalog catalog;
@@ -140,7 +141,7 @@ class QuizPageState extends State<QuizPage> {
       r = grade(v, q.correctAnswer,
           strictAccents: widget.settings.strictAccents);
     }
-    applyGrade(stats, errorCounts, q.noun.lemma, r);
+    applyGrade(stats, errorCounts, q.noun.lemma, q.noun.type, r);
     setState(() => gradeResult = r);
     _persist();
   }
@@ -220,21 +221,25 @@ class QuizPageState extends State<QuizPage> {
   Widget _statsBar(ColorScheme cs) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-        child: Wrap(
-          alignment: WrapAlignment.spaceAround,
-          spacing: 12,
-          runSpacing: 4,
-          children: [
-            _statItem('${stats.correct}', l10n.statsCorrect, isDark ? AppTheme.correctDark : AppTheme.correctLight),
-            _statItem('${stats.partial}', l10n.statsPartial, isDark ? AppTheme.goldDark : AppTheme.goldLight),
-            _statItem('${stats.wrong}', l10n.statsWrong, isDark ? AppTheme.wrongDark : AppTheme.wrongLight),
-            _statItem('${stats.streak}', l10n.statsStreak, isDark ? AppTheme.blueDark : AppTheme.blueLight),
-            _statItem('${stats.pct}%', l10n.statsAccuracy, cs.onSurface),
-            if (stats.skipped > 0) _statItem('${stats.skipped}', l10n.statsSkipped, cs.onSurfaceVariant),
-          ],
+    return InkWell(
+      onTap: () => showStatsDetailSheet(context, stats),
+      borderRadius: BorderRadius.circular(12),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+          child: Wrap(
+            alignment: WrapAlignment.spaceAround,
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              _statItem('${stats.correct}', l10n.statsCorrect, isDark ? AppTheme.correctDark : AppTheme.correctLight),
+              _statItem('${stats.partial}', l10n.statsPartial, isDark ? AppTheme.goldDark : AppTheme.goldLight),
+              _statItem('${stats.wrong}', l10n.statsWrong, isDark ? AppTheme.wrongDark : AppTheme.wrongLight),
+              _statItem('${stats.streak}', l10n.statsStreak, isDark ? AppTheme.blueDark : AppTheme.blueLight),
+              _statItem('${stats.pct}%', l10n.statsAccuracy, cs.onSurface),
+              if (stats.skipped > 0) _statItem('${stats.skipped}', l10n.statsSkipped, cs.onSurfaceVariant),
+            ],
+          ),
         ),
       ),
     );

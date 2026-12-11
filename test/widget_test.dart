@@ -54,6 +54,22 @@ void main() {
     expect(find.byType(TextField), findsOneWidget);
   });
 
+  testWidgets('Statistik-Detail: Tap auf Stats-Bar öffnet Sheet', (tester) async {
+    await tester.pumpWidget(await buildApp());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.tap(find.text('Prüfen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Richtig'));
+    await tester.pumpAndSettle();
+    expect(find.text('Statistik im Detail'), findsOneWidget);
+    expect(find.text('Pro Deklinationstyp'), findsOneWidget);
+    expect(find.text('Verlauf · letzte 30 Tage'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.text('Statistik im Detail'), findsNothing);
+  });
+
   testWidgets('Einstellungen: Artikel-Toggle und Theme-Wechsel', (tester) async {
     await tester.pumpWidget(await buildApp());
     await tester.pumpAndSettle();

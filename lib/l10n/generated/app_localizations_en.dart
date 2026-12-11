@@ -38,6 +38,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsSkipped => 'Skipped';
 
   @override
+  String get statsDetailTitle => 'Detailed statistics';
+
+  @override
+  String get statsByTypeSection => 'By declension type';
+
+  @override
+  String get statsHistorySection => 'History · last 30 days';
+
+  @override
+  String statsAnswers(int count) {
+    return '$count answers';
+  }
+
+  @override
+  String get statsEmpty => 'No results yet – answer a few questions first.';
+
+  @override
   String feedbackCorrect(String answer) {
     return '✓ Correct! $answer';
   }

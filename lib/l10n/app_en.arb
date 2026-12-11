@@ -19,6 +19,18 @@
   "statsStreak": "Streak",
   "statsAccuracy": "Accuracy",
   "statsSkipped": "Skipped",
+  "statsDetailTitle": "Detailed statistics",
+  "statsByTypeSection": "By declension type",
+  "statsHistorySection": "History · last 30 days",
+  "statsAnswers": "{count} answers",
+  "@statsAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsEmpty": "No results yet – answer a few questions first.",
   "feedbackCorrect": "✓ Correct! {answer}",
   "@feedbackCorrect": {
     "placeholders": {
