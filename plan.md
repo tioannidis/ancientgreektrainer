@@ -34,8 +34,8 @@ Statistik mit Streak, Paradigma-Anzeige, griechischer Bildschirmtastatur und DE/
 
 | Idee | Kurzbeschreibung | Aufwand | Status |
 |---|---|---|---|
-| Statistik pro Deklinationstyp | Aufschlüsselung z. B. „3. Dekl. σ-Stämme: 82 %"; Daten liegen schon in `errorCounts` + `Noun.type` | klein–mittel | offen |
-| Verlauf/Charts | Antworten pro Tag (30 Tage) als Balkendiagramm, z. B. mit `fl_chart` | mittel | offen |
+| Statistik pro Deklinationstyp | Aufschlüsselung z. B. „3. Dekl. σ-Stämme: 82 %"; Daten liegen schon in `errorCounts` + `Noun.type` | klein–mittel | umgesetzt |
+| Verlauf/Charts | Antworten pro Tag (30 Tage) als Balkendiagramm, z. B. mit `fl_chart` | mittel | umgesetzt |
 | Achievements | „10 Wörter fehlerfrei", „7-Tage-Streak", „alle Lemmas einmal richtig" | mittel | offen |
 | Wort des Tages + Widget | Tageswort inkl. Android-Homescreen-Widget | mittel | offen |
 | Lernplan nach Lehrbuch | Vokabelpakete nach Kapiteln (z. B. Athenaze Lektion 1–5), Fortschritt pro Paket | mittel | offen |

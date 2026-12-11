@@ -38,6 +38,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statsSkipped => 'Übersprg.';
 
   @override
+  String get statsDetailTitle => 'Statistik im Detail';
+
+  @override
+  String get statsByTypeSection => 'Pro Deklinationstyp';
+
+  @override
+  String get statsHistorySection => 'Verlauf · letzte 30 Tage';
+
+  @override
+  String statsAnswers(int count) {
+    return '$count Antworten';
+  }
+
+  @override
+  String get statsEmpty =>
+      'Noch keine Übungsergebnisse – beantworte ein paar Fragen.';
+
+  @override
   String feedbackCorrect(String answer) {
     return '✓ Richtig! $answer';
   }
