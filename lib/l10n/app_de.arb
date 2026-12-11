@@ -37,6 +37,8 @@
   "declChip": "{n}. Dekl.",
   "casesSection": "Kasus",
   "articleToggle": "Artikel mit abfragen",
+  "strictAccentsToggle": "Strenge Akzente",
+  "strictAccentsSubtitle": "Falsche Betonung zählt als Fehler",
   "fullKeyboardToggle": "Griechische Volltastatur",
   "themeSection": "Design",
   "themeDark": "Dunkel",

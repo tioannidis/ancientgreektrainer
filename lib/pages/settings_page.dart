@@ -99,6 +99,15 @@ class _SettingsPageState extends State<SettingsPage> {
             },
           ),
           SwitchListTile(
+            title: Text(l10n.strictAccentsToggle),
+            subtitle: Text(l10n.strictAccentsSubtitle),
+            value: s.strictAccents,
+            onChanged: (v) {
+              setState(() => s.strictAccents = v);
+              widget.onChanged();
+            },
+          ),
+          SwitchListTile(
             title: Text(l10n.fullKeyboardToggle),
             value: s.showFullKeyboard,
             onChanged: (v) {

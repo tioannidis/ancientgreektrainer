@@ -148,6 +148,8 @@ void main() {
         matching: find.byType(Scrollable),
       ),
     );
+    await tester.ensureVisible(find.text('Statistik zurücksetzen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Statistik zurücksetzen'));
     await tester.pumpAndSettle();
     expect(find.text('Statistik zurücksetzen?'), findsOneWidget);

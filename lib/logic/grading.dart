@@ -30,11 +30,14 @@ String stripAccents(String s) {
   return _lowerCase(buf.toString()).replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 
-GradeResult grade(String input, String correctAnswer) {
+GradeResult grade(String input, String correctAnswer,
+    {bool strictAccents = false}) {
   final u = normalize(input);
   final c = normalize(correctAnswer);
   if (u == c) return GradeResult.correct;
-  if (stripAccents(u) == stripAccents(c)) return GradeResult.partial;
+  if (!strictAccents && stripAccents(u) == stripAccents(c)) {
+    return GradeResult.partial;
+  }
   return GradeResult.wrong;
 }
 

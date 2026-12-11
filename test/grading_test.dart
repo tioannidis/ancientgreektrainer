@@ -31,6 +31,23 @@ void main() {
       expect(grade('ψυχής', 'ψυχῆς'), GradeResult.partial);
     });
 
+    test('strenger Modus: Akzentfehler ist wrong', () {
+      expect(grade('ψυχης', 'ψυχῆς', strictAccents: true),
+          GradeResult.wrong);
+      expect(grade('ψυχής', 'ψυχῆς', strictAccents: true),
+          GradeResult.wrong);
+    });
+
+    test('strenger Modus: exakte Antwort bleibt correct', () {
+      expect(grade('ψυχῆς', 'ψυχῆς', strictAccents: true),
+          GradeResult.correct);
+    });
+
+    test('strenger Modus: anderer Inhalt bleibt wrong', () {
+      expect(grade('λόγος', 'ψυχῆς', strictAccents: true),
+          GradeResult.wrong);
+    });
+
     test('Großschreibung allein ist partial (Akzent fehlt nach lowercase-Vergleich)', () {
       expect(grade('Ψυχῆς', 'ψυχῆς'), GradeResult.correct);
     });

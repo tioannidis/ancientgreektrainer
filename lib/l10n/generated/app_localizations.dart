@@ -317,6 +317,18 @@ abstract class AppLocalizations {
   /// **'Ask for article'**
   String get articleToggle;
 
+  /// No description provided for @strictAccentsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict accents'**
+  String get strictAccentsToggle;
+
+  /// No description provided for @strictAccentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong accents count as wrong answers'**
+  String get strictAccentsSubtitle;
+
   /// No description provided for @fullKeyboardToggle.
   ///
   /// In en, this message translates to:

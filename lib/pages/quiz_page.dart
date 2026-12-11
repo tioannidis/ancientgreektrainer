@@ -137,7 +137,8 @@ class QuizPageState extends State<QuizPage> {
     } else {
       final v = input.text.trim();
       if (v.isEmpty) return;
-      r = grade(v, q.correctAnswer);
+      r = grade(v, q.correctAnswer,
+          strictAccents: widget.settings.strictAccents);
     }
     applyGrade(stats, errorCounts, q.noun.lemma, r);
     setState(() => gradeResult = r);
