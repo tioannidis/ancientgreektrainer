@@ -48,12 +48,10 @@ Question pickNext({
   for (var guard = 0; guard < 50; guard++) {
     final gramCase = selectedCases[r.nextInt(selectedCases.length)];
     final number = r.nextBool() ? GramNumber.sg : GramNumber.pl;
-    var answer = noun.form(number, gramCase);
-    if (answer == null || answer.isEmpty) continue;
-    if (includeArticle && gramCase != GramCase.voc) {
-      final art = catalog.articles.article(noun.gender, number, gramCase);
-      if (art != null && art.isNotEmpty) answer = '$art $answer';
-    }
+    final form = noun.form(number, gramCase);
+    if (form == null || form.isEmpty) continue;
+    final answer = _withArticle(noun, number, gramCase, form,
+        includeArticle: includeArticle, catalog: catalog);
     return Question(
       noun: noun,
       gramCase: gramCase,
@@ -62,6 +60,69 @@ Question pickNext({
     );
   }
   throw StateError('no valid form found for noun $noun');
+}
+
+String _withArticle(
+    Noun noun, GramNumber number, GramCase gramCase, String form,
+    {required bool includeArticle, required NounCatalog catalog}) {
+  if (!includeArticle || gramCase == GramCase.voc) return form;
+  final art = catalog.articles.article(noun.gender, number, gramCase);
+  return (art != null && art.isNotEmpty) ? '$art $form' : form;
+}
+
+/// Baut die Antwortoptionen für den Multiple-Choice-Modus: die korrekte
+/// Antwort plus drei Distraktoren — ausschließlich andere Formen desselben
+/// Lemmas (anderer Kasus/Numerus). Optionen sind eindeutig; nur wenn es im
+/// eigenen Paradigma nicht genug eindeutige Formen gibt, werden auch
+/// nur-akzentgleiche Formen desselben Lemmas als Distraktoren zugelassen.
+List<String> buildChoices(
+  Question q, {
+  required NounCatalog catalog,
+  required bool includeArticle,
+  Random? rng,
+}) {
+  final r = rng ?? Random();
+  final correct = q.correctAnswer;
+  final correctStripped = stripAccents(correct);
+  final seen = <String>{correct};
+  final distractors = <String>[];
+
+  // Einheitliche Formatierung aller Optionen nach der Ziel-Form:
+  // mit Artikel (außer Vokativ-Ziel), sonst durchweg ohne.
+  final withArticle = includeArticle && q.gramCase != GramCase.voc;
+
+  String formatted(GramNumber number, GramCase gramCase) {
+    final form = q.noun.form(number, gramCase);
+    if (form == null || form.isEmpty) return '';
+    return _withArticle(q.noun, number, gramCase, form,
+        includeArticle: withArticle, catalog: catalog);
+  }
+
+  void takeFrom(List<String> pool, int max, {required bool allowAccentTwin}) {
+    var taken = 0;
+    for (final s in pool) {
+      if (taken >= max || distractors.length >= 3) break;
+      if (seen.contains(s)) continue;
+      if (!allowAccentTwin && stripAccents(s) == correctStripped) continue;
+      // Vokativ-Formen tragen nie einen Artikel -> im Artikel-Modus überspringen.
+      if (withArticle && !s.contains(' ')) continue;
+      seen.add(s);
+      distractors.add(s);
+      taken++;
+    }
+  }
+
+  final sameLemma = [
+    for (final n in GramNumber.values)
+      for (final c in GramCase.values)
+        if (n != q.number || c != q.gramCase) formatted(n, c),
+  ].where((s) => s.isNotEmpty).toSet().toList()
+    ..shuffle(r);
+
+  takeFrom(sameLemma, 3, allowAccentTwin: false);
+  takeFrom(sameLemma, 3 - distractors.length, allowAccentTwin: true);
+
+  return [correct, ...distractors]..shuffle(r);
 }
 
 List<(GramNumber, GramCase)> validCombos(

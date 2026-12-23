@@ -126,6 +126,156 @@ void main() {
     });
   });
 
+  group('Multiple Choice', () {
+    test('liefert 4 eindeutige Optionen inkl. korrekter Antwort', () {
+      final rng = Random(11);
+      for (var i = 0; i < 100; i++) {
+        final q = pickNext(
+          filtered: catalog.nouns,
+          errorCounts: {},
+          selectedCases: GramCase.values,
+          includeArticle: false,
+          catalog: catalog,
+          rng: rng,
+        );
+        final options = buildChoices(q,
+            catalog: catalog, includeArticle: false, rng: rng);
+        expect(options.length, 4);
+        expect(options.toSet().length, 4);
+        expect(options, contains(q.correctAnswer));
+        // Keine fremden Wörter: alle Optionen sind Formen desselben Lemmas.
+        final lemmaForms = {
+          for (final n in GramNumber.values)
+            for (final c in GramCase.values) q.noun.form(n, c),
+        };
+        for (final o in options) {
+          expect(lemmaForms, contains(o));
+        }
+      }
+    });
+
+    test('alle Lemmas/Formen liefern 4 Optionen nur aus dem eigenen Paradigma', () {
+      final rng = Random(5);
+      for (final noun in catalog.nouns) {
+        final lemmaForms = {
+          for (final n in GramNumber.values)
+            for (final c in GramCase.values) noun.form(n, c),
+        };
+        for (final number in GramNumber.values) {
+          for (final gramCase in GramCase.values) {
+            final form = noun.form(number, gramCase);
+            if (form == null || form.isEmpty) continue;
+            for (final includeArticle in [false, true]) {
+              final art = includeArticle && gramCase != GramCase.voc
+                  ? catalog.articles.article(noun.gender, number, gramCase)
+                  : null;
+              final correct =
+                  (art != null && art.isNotEmpty) ? '$art $form' : form;
+              final options = buildChoices(
+                Question(
+                  noun: noun,
+                  gramCase: gramCase,
+                  number: number,
+                  correctAnswer: correct,
+                ),
+                catalog: catalog,
+                includeArticle: includeArticle,
+                rng: rng,
+              );
+              expect(options.length, 4,
+                  reason: '${noun.lemma} $number $gramCase Artikel=$includeArticle');
+              expect(options, contains(correct));
+              for (final o in options) {
+                final base =
+                    o.contains(' ') ? o.split(' ').skip(1).join(' ') : o;
+                expect(lemmaForms, contains(base),
+                    reason: 'fremde Form $o bei ${noun.lemma}');
+              }
+            }
+          }
+        }
+      }
+    });
+
+    test('alle Distraktoren vom selben Lemma (keine fremden Wörter)', () {
+      final psy = catalog.nouns.firstWhere((n) => n.lemma == 'ψυχή');
+      final options = buildChoices(
+        Question(
+          noun: psy,
+          gramCase: GramCase.gen,
+          number: GramNumber.sg,
+          correctAnswer: 'ψυχῆς',
+        ),
+        catalog: catalog,
+        includeArticle: false,
+        rng: Random(42),
+      );
+      expect(options.length, 4);
+      expect(options, contains('ψυχῆς'));
+      final sameLemmaForms = {
+        for (final n in GramNumber.values)
+          for (final c in GramCase.values) psy.form(n, c),
+      };
+      final fromSameLemma = options
+          .where((o) => o != 'ψυχῆς' && sameLemmaForms.contains(o))
+          .length;
+      expect(fromSameLemma, 3);
+    });
+
+    test('mit Artikel tragen alle Optionen (außer Vokativ) einen Artikel', () {
+      final psy = catalog.nouns.firstWhere((n) => n.lemma == 'ψυχή');
+      final gen = buildChoices(
+        Question(
+          noun: psy,
+          gramCase: GramCase.gen,
+          number: GramNumber.sg,
+          correctAnswer: 'τῆς ψυχῆς',
+        ),
+        catalog: catalog,
+        includeArticle: true,
+        rng: Random(1),
+      );
+      expect(gen.length, 4);
+      // Jede Option trägt einen Artikel (zum eigenen Kasus/Numerus passend).
+      expect(gen.every((o) => o.contains(' ')), isTrue);
+      expect(gen, contains('τῆς ψυχῆς'));
+
+      final voc = buildChoices(
+        Question(
+          noun: psy,
+          gramCase: GramCase.voc,
+          number: GramNumber.sg,
+          correctAnswer: 'ψυχή',
+        ),
+        catalog: catalog,
+        includeArticle: true,
+        rng: Random(1),
+      );
+      expect(voc.length, 4);
+      expect(voc.every((o) => !o.contains(' ')), isTrue);
+    });
+
+    test('Fallback mit Mini-Katalog liefert trotzdem 4 Optionen', () {
+      final psy = catalog.nouns.firstWhere((n) => n.lemma == 'ψυχή');
+      final mini =
+          NounCatalog(nouns: [psy], articles: catalog.articles);
+      final options = buildChoices(
+        Question(
+          noun: psy,
+          gramCase: GramCase.gen,
+          number: GramNumber.sg,
+          correctAnswer: 'ψυχῆς',
+        ),
+        catalog: mini,
+        includeArticle: false,
+        rng: Random(3),
+      );
+      expect(options.length, 4);
+      expect(options.toSet().length, 4);
+      expect(options, contains('ψυχῆς'));
+    });
+  });
+
   group('Umgekehrter Modus', () {
     test('validCombos: ἔργον (Nom. Sg.) = Nom/Akk/Vok Sg.', () {
       final ergon = catalog.nouns.firstWhere((n) => n.lemma == 'ἔργον');
@@ -202,6 +352,13 @@ void main() {
       expect(fresh.reverseMode, isFalse);
       final s = AppSettings()..reverseMode = true;
       expect(AppSettings.fromJson(s.toJson()).reverseMode, isTrue);
+    });
+
+    test('multipleChoice ist standardmäßig aus und wird gespeichert', () {
+      final fresh = AppSettings.fromJson(<String, dynamic>{});
+      expect(fresh.multipleChoice, isFalse);
+      final s = AppSettings()..multipleChoice = true;
+      expect(AppSettings.fromJson(s.toJson()).multipleChoice, isTrue);
     });
   });
 

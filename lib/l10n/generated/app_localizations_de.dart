@@ -158,6 +158,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get strictAccentsSubtitle => 'Falsche Betonung zählt als Fehler';
 
   @override
+  String get multipleChoiceToggle => 'Multiple Choice';
+
+  @override
+  String get multipleChoiceSubtitle => 'Richtige Form aus vier Optionen wählen';
+
+  @override
   String get fullKeyboardToggle => 'Griechische Volltastatur';
 
   @override

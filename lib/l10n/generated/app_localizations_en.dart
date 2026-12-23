@@ -166,6 +166,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get strictAccentsSubtitle => 'Wrong accents count as wrong answers';
 
   @override
+  String get multipleChoiceToggle => 'Multiple Choice';
+
+  @override
+  String get multipleChoiceSubtitle =>
+      'Pick the correct form from four options';
+
+  @override
   String get fullKeyboardToggle => 'Full Greek keyboard';
 
   @override

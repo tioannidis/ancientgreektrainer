@@ -50,6 +50,8 @@ class QuizPageState extends State<QuizPage> {
   GramCase? selCase;
   GramNumber? selNumber;
   GramGender? selGender;
+  List<String> choices = const [];
+  String? selectedChoice;
 
   bool get answered => gradeResult != null || skipped;
   bool get _reverseComplete =>
@@ -75,7 +77,24 @@ class QuizPageState extends State<QuizPage> {
   void refreshFilters() {
     setState(() {
       filtered = applyFilters(widget.catalog.nouns, widget.settings.selectedDecl);
+      if (!answered) _regenChoices();
     });
+  }
+
+  void _regenChoices() {
+    final q = question;
+    if (q == null ||
+        !widget.settings.multipleChoice ||
+        widget.settings.reverseMode) {
+      choices = const [];
+    } else {
+      choices = buildChoices(
+        q,
+        catalog: widget.catalog,
+        includeArticle: widget.settings.includeArticle,
+      );
+    }
+    selectedChoice = null;
   }
 
   void resetStats() {
@@ -101,6 +120,7 @@ class QuizPageState extends State<QuizPage> {
       selCase = null;
       selNumber = null;
       selGender = null;
+      _regenChoices();
     });
     widget.prefs.saveSettings(widget.settings);
   }
@@ -122,12 +142,30 @@ class QuizPageState extends State<QuizPage> {
       selCase = null;
       selNumber = null;
       selGender = null;
+      _regenChoices();
     });
+  }
+
+  void _answerChoice(String choice) {
+    final q = question;
+    if (q == null || answered) return;
+    final r = choice == q.correctAnswer
+        ? GradeResult.correct
+        : GradeResult.wrong;
+    applyGrade(stats, errorCounts, q.noun.lemma, q.noun.type, r);
+    setState(() {
+      gradeResult = r;
+      selectedChoice = choice;
+    });
+    _persist();
   }
 
   void _check() {
     final q = question;
     if (q == null) return;
+    if (widget.settings.multipleChoice && !widget.settings.reverseMode) {
+      return;
+    }
     final GradeResult r;
     if (widget.settings.reverseMode) {
       final c = selCase;
@@ -371,7 +409,11 @@ class QuizPageState extends State<QuizPage> {
   }
 
   Widget _card(BuildContext context, Question q) =>
-      widget.settings.reverseMode ? _reverseCard(q) : _forwardCard(context, q);
+      widget.settings.reverseMode
+          ? _reverseCard(q)
+          : widget.settings.multipleChoice
+              ? _mcCard(context, q)
+              : _forwardCard(context, q);
 
   Widget _cardHeader(ColorScheme cs, String label) {
     final l10n = AppLocalizations.of(context);
@@ -488,6 +530,82 @@ class QuizPageState extends State<QuizPage> {
             ),
             if (!answered) ...[
               const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(onPressed: _skip, child: Text(l10n.skip)),
+              ),
+            ],
+            if (answered) ..._answeredSection(cs),
+            if (showParadigm) _paradigm(q),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _choiceButton(String choice, String correctAnswer, Color correctColor,
+      Color wrongColor) {
+    final Color? highlight = !answered
+        ? null
+        : choice == correctAnswer
+            ? correctColor
+            : choice == selectedChoice
+                ? wrongColor
+                : null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: OutlinedButton(
+        onPressed: answered ? null : () => _answerChoice(choice),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: highlight,
+          side: highlight != null ? BorderSide(color: highlight) : null,
+          alignment: Alignment.centerLeft,
+          minimumSize: const Size.fromHeight(48),
+        ),
+        child: Text(choice, style: const TextStyle(fontSize: 18)),
+      ),
+    );
+  }
+
+  Widget _mcCard(BuildContext context, Question q) {
+    final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final noun = q.noun;
+    final declLabel = declensionLabel(l10n, noun.type);
+    final articleHint = widget.settings.includeArticle && q.gramCase != GramCase.voc
+        ? l10n.withArticleSuffix
+        : '';
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final correctColor = isDark ? AppTheme.correctDark : AppTheme.correctLight;
+    final wrongColor = isDark ? AppTheme.wrongDark : AppTheme.wrongLight;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _cardHeader(cs, '$declLabel · ${genderName(l10n, noun.gender)}'),
+            const SizedBox(height: 8),
+            Text(
+              '${genderArticle[noun.gender]} ${noun.lemma}',
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            ),
+            Text('»${noun.meaningFor(languageCode)}«',
+                style: TextStyle(color: cs.onSurfaceVariant)),
+            const SizedBox(height: 12),
+            Text(
+              l10n.buildForm(
+                numberName(l10n, q.number),
+                articleHint,
+                caseName(l10n, q.gramCase),
+              ),
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 12),
+            for (final choice in choices)
+              _choiceButton(choice, q.correctAnswer, correctColor, wrongColor),
+            if (!answered) ...[
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(onPressed: _skip, child: Text(l10n.skip)),
