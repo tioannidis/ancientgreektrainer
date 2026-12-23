@@ -108,6 +108,15 @@ class _SettingsPageState extends State<SettingsPage> {
             },
           ),
           SwitchListTile(
+            title: Text(l10n.multipleChoiceToggle),
+            subtitle: Text(l10n.multipleChoiceSubtitle),
+            value: s.multipleChoice,
+            onChanged: (v) {
+              setState(() => s.multipleChoice = v);
+              widget.onChanged();
+            },
+          ),
+          SwitchListTile(
             title: Text(l10n.fullKeyboardToggle),
             value: s.showFullKeyboard,
             onChanged: (v) {

@@ -10,6 +10,7 @@ class AppSettings {
   bool showFullKeyboard;
   bool reverseMode;
   bool strictAccents;
+  bool multipleChoice;
   ThemeMode themeMode;
   String language;
 
@@ -20,6 +21,7 @@ class AppSettings {
     this.showFullKeyboard = false,
     this.reverseMode = false,
     this.strictAccents = false,
+    this.multipleChoice = false,
     this.themeMode = ThemeMode.dark,
     this.language = systemLanguageCode,
   })  : selectedDecl = selectedDecl ?? {'1', '2', '3'},
@@ -51,6 +53,7 @@ class AppSettings {
         'showFullKeyboard': showFullKeyboard,
         'reverseMode': reverseMode,
         'strictAccents': strictAccents,
+        'multipleChoice': multipleChoice,
         'themeMode': themeMode.name,
         'language': language,
       };
@@ -79,6 +82,7 @@ class AppSettings {
       showFullKeyboard: j['showFullKeyboard'] as bool? ?? false,
       reverseMode: j['reverseMode'] as bool? ?? false,
       strictAccents: j['strictAccents'] as bool? ?? false,
+      multipleChoice: j['multipleChoice'] as bool? ?? false,
       themeMode: themeMode,
       language: normalizeLanguageSetting(j['language'] as String?),
     );

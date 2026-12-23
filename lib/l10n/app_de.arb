@@ -44,6 +44,8 @@
   "articleToggle": "Artikel mit abfragen",
   "strictAccentsToggle": "Strenge Akzente",
   "strictAccentsSubtitle": "Falsche Betonung zählt als Fehler",
+  "multipleChoiceToggle": "Multiple Choice",
+  "multipleChoiceSubtitle": "Richtige Form aus vier Optionen wählen",
   "fullKeyboardToggle": "Griechische Volltastatur",
   "themeSection": "Design",
   "themeDark": "Dunkel",

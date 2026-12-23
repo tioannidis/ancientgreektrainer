@@ -359,6 +359,18 @@ abstract class AppLocalizations {
   /// **'Wrong accents count as wrong answers'**
   String get strictAccentsSubtitle;
 
+  /// No description provided for @multipleChoiceToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple Choice'**
+  String get multipleChoiceToggle;
+
+  /// No description provided for @multipleChoiceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the correct form from four options'**
+  String get multipleChoiceSubtitle;
+
   /// No description provided for @fullKeyboardToggle.
   ///
   /// In en, this message translates to:

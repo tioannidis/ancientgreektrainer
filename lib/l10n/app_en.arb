@@ -109,6 +109,8 @@
   "articleToggle": "Ask for article",
   "strictAccentsToggle": "Strict accents",
   "strictAccentsSubtitle": "Wrong accents count as wrong answers",
+  "multipleChoiceToggle": "Multiple Choice",
+  "multipleChoiceSubtitle": "Pick the correct form from four options",
   "fullKeyboardToggle": "Full Greek keyboard",
   "themeSection": "Theme",
   "themeDark": "Dark",

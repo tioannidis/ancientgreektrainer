@@ -13,7 +13,8 @@ NounCatalog loadCatalog() => NounCatalog.fromJson(
           as Map<String, dynamic>,
     );
 
-Future<TrainerApp> buildApp({String language = 'de', bool reverse = false}) async {
+Future<TrainerApp> buildApp(
+    {String language = 'de', bool reverse = false, bool mc = false}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   final service = PrefsService(prefs);
@@ -21,7 +22,8 @@ Future<TrainerApp> buildApp({String language = 'de', bool reverse = false}) asyn
     service: service,
     settings: service.loadSettings()
       ..language = language
-      ..reverseMode = reverse,
+      ..reverseMode = reverse
+      ..multipleChoice = mc,
     catalog: loadCatalog(),
     appVersion: '1.0.0',
   );
@@ -103,9 +105,19 @@ void main() {
     expect(find.text('Skip »'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.settings));
     await tester.pumpAndSettle();
-    expect(find.text('Language'), findsOneWidget);
     expect(find.text('Ask for article'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Language'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(find.text('Language'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
+    await tester.ensureVisible(find.text('Light'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsWidgets);
@@ -149,6 +161,53 @@ void main() {
     await tester.tap(find.byIcon(Icons.swap_horiz));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('Multiple Choice: vier Optionen, Tap zeigt Feedback und weiter', (tester) async {
+    await tester.pumpWidget(await buildApp(mc: true));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Prüfen'), findsNothing);
+    expect(find.byType(OutlinedButton), findsNWidgets(4));
+
+    await tester.tap(find.byType(OutlinedButton).first);
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Text &&
+            w.data != null &&
+            (w.data!.contains('Richtig!') || w.data!.contains('Leider falsch')),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Nächstes Wort →'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Nächstes Wort →'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Nächstes Wort →'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.byType(OutlinedButton), findsNWidgets(4));
+  });
+
+  testWidgets('Einstellungen: Multiple-Choice-Schalter wird angezeigt', (tester) async {
+    await tester.pumpWidget(await buildApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Multiple Choice'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(find.text('Multiple Choice'), findsOneWidget);
+    expect(find.text('Richtige Form aus vier Optionen wählen'), findsOneWidget);
   });
 
   testWidgets('Statistik zurücksetzen verlangt Bestätigung', (tester) async {
