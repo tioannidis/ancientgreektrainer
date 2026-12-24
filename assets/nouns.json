@@ -76,7 +76,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Seele",
-        "en": "soul"
+        "en": "soul",
+        "el": "ψυχή"
       },
       "forms": {
         "sg": {
@@ -101,7 +102,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Anfang, Herrschaft",
-        "en": "beginning, rule"
+        "en": "beginning, rule",
+        "el": "αρχή, εξουσία"
       },
       "forms": {
         "sg": {
@@ -126,7 +128,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Kunst, Handwerk",
-        "en": "art, craft"
+        "en": "art, craft",
+        "el": "τέχνη, χειροτεχνία"
       },
       "forms": {
         "sg": {
@@ -151,7 +154,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Recht, Gerechtigkeit",
-        "en": "justice, right"
+        "en": "justice, right",
+        "el": "δίκαιο, δικαιοσύνη"
       },
       "forms": {
         "sg": {
@@ -176,7 +180,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Sieg",
-        "en": "victory"
+        "en": "victory",
+        "el": "νίκη"
       },
       "forms": {
         "sg": {
@@ -201,7 +206,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Ehre, Wert",
-        "en": "honour, value"
+        "en": "honour, value",
+        "el": "τιμή, αξία"
       },
       "forms": {
         "sg": {
@@ -226,7 +232,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Tugend",
-        "en": "virtue"
+        "en": "virtue",
+        "el": "αρετή"
       },
       "forms": {
         "sg": {
@@ -251,7 +258,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Meinung",
-        "en": "opinion"
+        "en": "opinion",
+        "el": "γνώμη"
       },
       "forms": {
         "sg": {
@@ -276,7 +284,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Frieden",
-        "en": "peace"
+        "en": "peace",
+        "el": "ειρήνη"
       },
       "forms": {
         "sg": {
@@ -301,7 +310,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Schlacht",
-        "en": "battle"
+        "en": "battle",
+        "el": "μάχη"
       },
       "forms": {
         "sg": {
@@ -326,7 +336,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Stimme",
-        "en": "voice"
+        "en": "voice",
+        "el": "φωνή"
       },
       "forms": {
         "sg": {
@@ -351,7 +362,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Rat, Wille",
-        "en": "counsel, will"
+        "en": "counsel, will",
+        "el": "συμβούλιο, βούληση"
       },
       "forms": {
         "sg": {
@@ -376,7 +388,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Lust, Vergnügen",
-        "en": "pleasure"
+        "en": "pleasure",
+        "el": "ηδονή, ευχαρίστηση"
       },
       "forms": {
         "sg": {
@@ -401,7 +414,8 @@
       "type": "1_eta",
       "meanings": {
         "de": "Dorf",
-        "en": "village"
+        "en": "village",
+        "el": "χωριό"
       },
       "forms": {
         "sg": {
@@ -426,7 +440,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Land, Gebiet",
-        "en": "land, region"
+        "en": "land, region",
+        "el": "χώρα, περιοχή"
       },
       "forms": {
         "sg": {
@@ -451,7 +466,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Tag",
-        "en": "day"
+        "en": "day",
+        "el": "ημέρα"
       },
       "forms": {
         "sg": {
@@ -476,7 +492,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Haus",
-        "en": "house"
+        "en": "house",
+        "el": "σπίτι, οικία"
       },
       "forms": {
         "sg": {
@@ -501,7 +518,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Weisheit",
-        "en": "wisdom"
+        "en": "wisdom",
+        "el": "σοφία"
       },
       "forms": {
         "sg": {
@@ -526,7 +544,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Wahrheit",
-        "en": "truth"
+        "en": "truth",
+        "el": "αλήθεια"
       },
       "forms": {
         "sg": {
@@ -551,7 +570,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Marktplatz",
-        "en": "marketplace"
+        "en": "marketplace",
+        "el": "αγορά"
       },
       "forms": {
         "sg": {
@@ -576,7 +596,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Göttin",
-        "en": "goddess"
+        "en": "goddess",
+        "el": "θεά"
       },
       "forms": {
         "sg": {
@@ -601,7 +622,8 @@
       "type": "1_alpha_long",
       "meanings": {
         "de": "Heer",
-        "en": "army"
+        "en": "army",
+        "el": "στρατιά, στρατός"
       },
       "forms": {
         "sg": {
@@ -626,7 +648,8 @@
       "type": "1_alpha_short",
       "meanings": {
         "de": "Meer",
-        "en": "sea"
+        "en": "sea",
+        "el": "θάλασσα"
       },
       "forms": {
         "sg": {
@@ -651,7 +674,8 @@
       "type": "1_alpha_short",
       "meanings": {
         "de": "Zunge, Sprache",
-        "en": "tongue, language"
+        "en": "tongue, language",
+        "el": "γλώσσα"
       },
       "forms": {
         "sg": {
@@ -676,7 +700,8 @@
       "type": "1_alpha_short",
       "meanings": {
         "de": "Meinung, Ruhm",
-        "en": "opinion, glory"
+        "en": "opinion, glory",
+        "el": "δόξα"
       },
       "forms": {
         "sg": {
@@ -701,7 +726,8 @@
       "type": "1_alpha_short",
       "meanings": {
         "de": "Muse",
-        "en": "Muse"
+        "en": "Muse",
+        "el": "μούσα"
       },
       "forms": {
         "sg": {
@@ -726,7 +752,8 @@
       "type": "1_alpha_short",
       "meanings": {
         "de": "Tisch",
-        "en": "table"
+        "en": "table",
+        "el": "τραπέζι"
       },
       "forms": {
         "sg": {
@@ -751,7 +778,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Bürger",
-        "en": "citizen"
+        "en": "citizen",
+        "el": "πολίτης"
       },
       "forms": {
         "sg": {
@@ -776,7 +804,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Dichter",
-        "en": "poet"
+        "en": "poet",
+        "el": "ποιητής"
       },
       "forms": {
         "sg": {
@@ -801,7 +830,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Schüler",
-        "en": "pupil"
+        "en": "pupil",
+        "el": "μαθητής"
       },
       "forms": {
         "sg": {
@@ -826,7 +856,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Soldat",
-        "en": "soldier"
+        "en": "soldier",
+        "el": "στρατιώτης"
       },
       "forms": {
         "sg": {
@@ -851,7 +882,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Richter",
-        "en": "judge"
+        "en": "judge",
+        "el": "κριτής, δικαστής"
       },
       "forms": {
         "sg": {
@@ -876,7 +908,8 @@
       "type": "1_masc_hs",
       "meanings": {
         "de": "Herr, Gebieter",
-        "en": "master, lord"
+        "en": "master, lord",
+        "el": "αφέντης, δεσπότης"
       },
       "forms": {
         "sg": {
@@ -901,7 +934,8 @@
       "type": "1_masc_as",
       "meanings": {
         "de": "Jüngling",
-        "en": "youth"
+        "en": "youth",
+        "el": "νέος, νεαρός"
       },
       "forms": {
         "sg": {
@@ -926,7 +960,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Wort, Rede, Vernunft",
-        "en": "word, speech, reason"
+        "en": "word, speech, reason",
+        "el": "λέξη, λόγος, λογική"
       },
       "forms": {
         "sg": {
@@ -951,7 +986,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Mensch",
-        "en": "human being"
+        "en": "human being",
+        "el": "άνθρωπος"
       },
       "forms": {
         "sg": {
@@ -976,7 +1012,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Gott",
-        "en": "god"
+        "en": "god",
+        "el": "θεός"
       },
       "forms": {
         "sg": {
@@ -1001,7 +1038,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Krieg",
-        "en": "war"
+        "en": "war",
+        "el": "πόλεμος"
       },
       "forms": {
         "sg": {
@@ -1026,7 +1064,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Volk",
-        "en": "people"
+        "en": "people",
+        "el": "λαός, δήμος"
       },
       "forms": {
         "sg": {
@@ -1051,7 +1090,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Gesetz, Brauch",
-        "en": "law, custom"
+        "en": "law, custom",
+        "el": "νόμος, έθιμο"
       },
       "forms": {
         "sg": {
@@ -1076,7 +1116,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Freund",
-        "en": "friend"
+        "en": "friend",
+        "el": "φίλος"
       },
       "forms": {
         "sg": {
@@ -1101,7 +1142,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Pferd",
-        "en": "horse"
+        "en": "horse",
+        "el": "άλογο, ίππος"
       },
       "forms": {
         "sg": {
@@ -1126,7 +1168,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Fluss",
-        "en": "river"
+        "en": "river",
+        "el": "ποτάμι"
       },
       "forms": {
         "sg": {
@@ -1151,7 +1194,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Gefahr",
-        "en": "danger"
+        "en": "danger",
+        "el": "κίνδυνος"
       },
       "forms": {
         "sg": {
@@ -1176,7 +1220,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Tod",
-        "en": "death"
+        "en": "death",
+        "el": "θάνατος"
       },
       "forms": {
         "sg": {
@@ -1201,7 +1246,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Himmel",
-        "en": "sky, heaven"
+        "en": "sky, heaven",
+        "el": "ουρανός"
       },
       "forms": {
         "sg": {
@@ -1226,7 +1272,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Arzt",
-        "en": "doctor"
+        "en": "doctor",
+        "el": "γιατρός"
       },
       "forms": {
         "sg": {
@@ -1251,7 +1298,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Feldherr",
-        "en": "general"
+        "en": "general",
+        "el": "στρατηγός"
       },
       "forms": {
         "sg": {
@@ -1276,7 +1324,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Ort, Platz",
-        "en": "place"
+        "en": "place",
+        "el": "τόπος, μέρος"
       },
       "forms": {
         "sg": {
@@ -1301,7 +1350,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Leben",
-        "en": "life"
+        "en": "life",
+        "el": "ζωή, βίος"
       },
       "forms": {
         "sg": {
@@ -1326,7 +1376,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Zeit",
-        "en": "time"
+        "en": "time",
+        "el": "χρόνος"
       },
       "forms": {
         "sg": {
@@ -1351,7 +1402,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Weg, Straße",
-        "en": "way, road"
+        "en": "way, road",
+        "el": "δρόμος, οδός"
       },
       "forms": {
         "sg": {
@@ -1376,7 +1428,8 @@
       "type": "2_masc",
       "meanings": {
         "de": "Insel",
-        "en": "island"
+        "en": "island",
+        "el": "νησί"
       },
       "forms": {
         "sg": {
@@ -1401,7 +1454,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Werk, Tat",
-        "en": "work, deed"
+        "en": "work, deed",
+        "el": "έργο, πράξη"
       },
       "forms": {
         "sg": {
@@ -1426,7 +1480,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Geschenk",
-        "en": "gift"
+        "en": "gift",
+        "el": "δώρο"
       },
       "forms": {
         "sg": {
@@ -1451,7 +1506,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Kind",
-        "en": "child"
+        "en": "child",
+        "el": "παιδί, τέκνο"
       },
       "forms": {
         "sg": {
@@ -1476,7 +1532,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Baum",
-        "en": "tree"
+        "en": "tree",
+        "el": "δέντρο"
       },
       "forms": {
         "sg": {
@@ -1501,7 +1558,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Waffe",
-        "en": "weapon"
+        "en": "weapon",
+        "el": "όπλο"
       },
       "forms": {
         "sg": {
@@ -1526,7 +1584,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Buch",
-        "en": "book"
+        "en": "book",
+        "el": "βιβλίο"
       },
       "forms": {
         "sg": {
@@ -1551,7 +1610,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Heilmittel, Gift",
-        "en": "remedy, poison"
+        "en": "remedy, poison",
+        "el": "φάρμακο, δηλητήριο"
       },
       "forms": {
         "sg": {
@@ -1576,7 +1636,8 @@
       "type": "2_neut",
       "meanings": {
         "de": "Feldlager",
-        "en": "camp"
+        "en": "camp",
+        "el": "στρατόπεδο"
       },
       "forms": {
         "sg": {
@@ -1601,7 +1662,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Wächter",
-        "en": "guard"
+        "en": "guard",
+        "el": "φύλακας"
       },
       "forms": {
         "sg": {
@@ -1626,7 +1688,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Hoffnung",
-        "en": "hope"
+        "en": "hope",
+        "el": "ελπίδα"
       },
       "forms": {
         "sg": {
@@ -1651,7 +1714,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Vaterland",
-        "en": "fatherland"
+        "en": "fatherland",
+        "el": "πατρίδα"
       },
       "forms": {
         "sg": {
@@ -1676,7 +1740,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Kind, Knabe",
-        "en": "child, boy"
+        "en": "child, boy",
+        "el": "παιδί, αγόρι"
       },
       "forms": {
         "sg": {
@@ -1701,7 +1766,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Anmut, Dank",
-        "en": "grace, thanks"
+        "en": "grace, thanks",
+        "el": "χάρη, ευγνωμοσύνη"
       },
       "forms": {
         "sg": {
@@ -1726,7 +1792,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Nacht",
-        "en": "night"
+        "en": "night",
+        "el": "νύχτα"
       },
       "forms": {
         "sg": {
@@ -1751,7 +1818,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Frau",
-        "en": "woman"
+        "en": "woman",
+        "el": "γυναίκα"
       },
       "forms": {
         "sg": {
@@ -1776,7 +1844,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Körper",
-        "en": "body"
+        "en": "body",
+        "el": "σώμα"
       },
       "forms": {
         "sg": {
@@ -1801,7 +1870,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Name",
-        "en": "name"
+        "en": "name",
+        "el": "όνομα"
       },
       "forms": {
         "sg": {
@@ -1826,7 +1896,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Sache, Tat",
-        "en": "thing, deed"
+        "en": "thing, deed",
+        "el": "πράγμα, πράξη"
       },
       "forms": {
         "sg": {
@@ -1851,7 +1922,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Blut",
-        "en": "blood"
+        "en": "blood",
+        "el": "αίμα"
       },
       "forms": {
         "sg": {
@@ -1876,7 +1948,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Buchstabe, Brief",
-        "en": "letter"
+        "en": "letter",
+        "el": "γράμμα, επιστολή"
       },
       "forms": {
         "sg": {
@@ -1901,7 +1974,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Hauch, Geist",
-        "en": "breath, spirit"
+        "en": "breath, spirit",
+        "el": "πνεύμα, ανάσα"
       },
       "forms": {
         "sg": {
@@ -1926,7 +2000,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Sache; (Pl.) Geld",
-        "en": "thing; (pl.) money"
+        "en": "thing; (pl.) money",
+        "el": "πράγμα· (πληθ.) χρήματα"
       },
       "forms": {
         "sg": {
@@ -1951,7 +2026,8 @@
       "type": "3_stop",
       "meanings": {
         "de": "Wasser",
-        "en": "water"
+        "en": "water",
+        "el": "νερό"
       },
       "forms": {
         "sg": {
@@ -1976,7 +2052,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Gottheit, Dämon",
-        "en": "deity, demon"
+        "en": "deity, demon",
+        "el": "δαίμων, θεότητα"
       },
       "forms": {
         "sg": {
@@ -2001,7 +2078,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Führer",
-        "en": "leader"
+        "en": "leader",
+        "el": "ηγεμών, αρχηγός"
       },
       "forms": {
         "sg": {
@@ -2026,7 +2104,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Grieche",
-        "en": "Greek"
+        "en": "Greek",
+        "el": "Έλληνας"
       },
       "forms": {
         "sg": {
@@ -2051,7 +2130,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Hirte",
-        "en": "shepherd"
+        "en": "shepherd",
+        "el": "βοσκός, ποιμένας"
       },
       "forms": {
         "sg": {
@@ -2076,7 +2156,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Bild",
-        "en": "image"
+        "en": "image",
+        "el": "εικόνα"
       },
       "forms": {
         "sg": {
@@ -2101,7 +2182,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Wettkampf",
-        "en": "contest"
+        "en": "contest",
+        "el": "αγώνας"
       },
       "forms": {
         "sg": {
@@ -2126,7 +2208,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Hafen",
-        "en": "harbour"
+        "en": "harbour",
+        "el": "λιμάνι"
       },
       "forms": {
         "sg": {
@@ -2151,7 +2234,8 @@
       "type": "3_nasal",
       "meanings": {
         "de": "Winter, Sturm",
-        "en": "winter, storm"
+        "en": "winter, storm",
+        "el": "χειμώνας, θύελλα"
       },
       "forms": {
         "sg": {
@@ -2176,7 +2260,8 @@
       "type": "3_nt",
       "meanings": {
         "de": "Greis",
-        "en": "old man"
+        "en": "old man",
+        "el": "γέρος"
       },
       "forms": {
         "sg": {
@@ -2201,7 +2286,8 @@
       "type": "3_nt",
       "meanings": {
         "de": "Herrscher, Archon",
-        "en": "ruler, archon"
+        "en": "ruler, archon",
+        "el": "άρχοντας, ηγεμόνας"
       },
       "forms": {
         "sg": {
@@ -2226,7 +2312,8 @@
       "type": "3_nt",
       "meanings": {
         "de": "Löwe",
-        "en": "lion"
+        "en": "lion",
+        "el": "λιοντάρι"
       },
       "forms": {
         "sg": {
@@ -2251,7 +2338,8 @@
       "type": "3_nt",
       "meanings": {
         "de": "Riese",
-        "en": "giant"
+        "en": "giant",
+        "el": "γίγαντας"
       },
       "forms": {
         "sg": {
@@ -2276,7 +2364,8 @@
       "type": "3_nt",
       "meanings": {
         "de": "Zahn",
-        "en": "tooth"
+        "en": "tooth",
+        "el": "δόντι"
       },
       "forms": {
         "sg": {
@@ -2301,7 +2390,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Redner",
-        "en": "orator"
+        "en": "orator",
+        "el": "ρήτορας, ομιλητής"
       },
       "forms": {
         "sg": {
@@ -2326,7 +2416,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Vater",
-        "en": "father"
+        "en": "father",
+        "el": "πατέρας"
       },
       "forms": {
         "sg": {
@@ -2351,7 +2442,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Mutter",
-        "en": "mother"
+        "en": "mother",
+        "el": "μητέρα"
       },
       "forms": {
         "sg": {
@@ -2376,7 +2468,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Tochter",
-        "en": "daughter"
+        "en": "daughter",
+        "el": "κόρη, θυγατέρα"
       },
       "forms": {
         "sg": {
@@ -2401,7 +2494,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Mann",
-        "en": "man"
+        "en": "man",
+        "el": "άνδρας"
       },
       "forms": {
         "sg": {
@@ -2426,7 +2520,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Stern",
-        "en": "star"
+        "en": "star",
+        "el": "αστέρι, άστρο"
       },
       "forms": {
         "sg": {
@@ -2451,7 +2546,8 @@
       "type": "3_liquid",
       "meanings": {
         "de": "Retter",
-        "en": "saviour"
+        "en": "saviour",
+        "el": "σωτήρας"
       },
       "forms": {
         "sg": {
@@ -2476,7 +2572,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Geschlecht, Art",
-        "en": "race, kind"
+        "en": "race, kind",
+        "el": "γένος, είδος"
       },
       "forms": {
         "sg": {
@@ -2501,7 +2598,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Volk, Stamm",
-        "en": "people, tribe"
+        "en": "people, tribe",
+        "el": "έθνος, λαός"
       },
       "forms": {
         "sg": {
@@ -2526,7 +2624,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Jahr",
-        "en": "year"
+        "en": "year",
+        "el": "έτος, χρόνος"
       },
       "forms": {
         "sg": {
@@ -2551,7 +2650,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Mauer",
-        "en": "wall"
+        "en": "wall",
+        "el": "τείχος"
       },
       "forms": {
         "sg": {
@@ -2576,7 +2676,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Teil",
-        "en": "part"
+        "en": "part",
+        "el": "μέρος, τμήμα"
       },
       "forms": {
         "sg": {
@@ -2601,7 +2702,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Stärke, Macht",
-        "en": "strength, power"
+        "en": "strength, power",
+        "el": "δύναμη, εξουσία"
       },
       "forms": {
         "sg": {
@@ -2626,7 +2728,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Lüge",
-        "en": "lie"
+        "en": "lie",
+        "el": "ψέμα, ψεύδος"
       },
       "forms": {
         "sg": {
@@ -2651,7 +2754,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Leid, Leidenschaft",
-        "en": "suffering, passion"
+        "en": "suffering, passion",
+        "el": "πάθος, συναίσθημα"
       },
       "forms": {
         "sg": {
@@ -2676,7 +2780,8 @@
       "type": "3_sigma",
       "meanings": {
         "de": "Geschoss",
-        "en": "missile"
+        "en": "missile",
+        "el": "βέλος"
       },
       "forms": {
         "sg": {
@@ -2701,7 +2806,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Stadt, Staat",
-        "en": "city, state"
+        "en": "city, state",
+        "el": "πόλη, κράτος"
       },
       "forms": {
         "sg": {
@@ -2726,7 +2832,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Natur",
-        "en": "nature"
+        "en": "nature",
+        "el": "φύση"
       },
       "forms": {
         "sg": {
@@ -2751,7 +2858,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Kraft, Macht",
-        "en": "power, force"
+        "en": "power, force",
+        "el": "δύναμη"
       },
       "forms": {
         "sg": {
@@ -2776,7 +2884,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Ordnung",
-        "en": "order"
+        "en": "order",
+        "el": "τάξη"
       },
       "forms": {
         "sg": {
@@ -2801,7 +2910,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Handlung, Tat",
-        "en": "action, deed"
+        "en": "action, deed",
+        "el": "πράξη"
       },
       "forms": {
         "sg": {
@@ -2826,7 +2936,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Erkenntnis",
-        "en": "knowledge"
+        "en": "knowledge",
+        "el": "γνώση"
       },
       "forms": {
         "sg": {
@@ -2851,7 +2962,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Entscheidung",
-        "en": "decision"
+        "en": "decision",
+        "el": "κρίση, απόφαση"
       },
       "forms": {
         "sg": {
@@ -2876,7 +2988,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Glaube, Vertrauen",
-        "en": "faith, trust"
+        "en": "faith, trust",
+        "el": "πίστη, εμπιστοσύνη"
       },
       "forms": {
         "sg": {
@@ -2901,7 +3014,8 @@
       "type": "3_vowel_is",
       "meanings": {
         "de": "Frevel, Übermut",
-        "en": "insolence, hubris"
+        "en": "insolence, hubris",
+        "el": "ύβρις, αλαζονεία"
       },
       "forms": {
         "sg": {
@@ -2926,7 +3040,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "König",
-        "en": "king"
+        "en": "king",
+        "el": "βασιλιάς"
       },
       "forms": {
         "sg": {
@@ -2951,7 +3066,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Priester",
-        "en": "priest"
+        "en": "priest",
+        "el": "ιερέας"
       },
       "forms": {
         "sg": {
@@ -2976,7 +3092,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Reiter",
-        "en": "horseman"
+        "en": "horseman",
+        "el": "ιππέας, καβαλάρης"
       },
       "forms": {
         "sg": {
@@ -3001,7 +3118,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Schreiber",
-        "en": "scribe"
+        "en": "scribe",
+        "el": "γραμματέας, γραφέας"
       },
       "forms": {
         "sg": {
@@ -3026,7 +3144,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Erzeuger; (Pl.) Eltern",
-        "en": "parent; (pl.) parents"
+        "en": "parent; (pl.) parents",
+        "el": "γονιός· (πληθ.) γονείς"
       },
       "forms": {
         "sg": {
@@ -3051,7 +3170,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Mörder",
-        "en": "murderer"
+        "en": "murderer",
+        "el": "δολοφόνος, φονιάς"
       },
       "forms": {
         "sg": {
@@ -3076,7 +3196,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Schmied",
-        "en": "smith"
+        "en": "smith",
+        "el": "σιδηρουργός"
       },
       "forms": {
         "sg": {
@@ -3101,7 +3222,8 @@
       "type": "3_vowel_eus",
       "meanings": {
         "de": "Fischer",
-        "en": "fisherman"
+        "en": "fisherman",
+        "el": "ψαράς, αλιεύς"
       },
       "forms": {
         "sg": {

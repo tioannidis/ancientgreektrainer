@@ -10,6 +10,7 @@ const String systemLanguageCode = 'system';
 const List<AppLanguage> supportedAppLanguages = [
   AppLanguage('de', 'Deutsch'),
   AppLanguage('en', 'English'),
+  AppLanguage('el', 'Ελληνικά'),
 ];
 
 bool isSupportedAppLanguage(String code) =>
