@@ -618,6 +618,133 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'3rd decl. (ντ-stem)'**
   String get decl3Nt;
+
+  /// No description provided for @tabNouns.
+  ///
+  /// In en, this message translates to:
+  /// **'Nouns'**
+  String get tabNouns;
+
+  /// No description provided for @tabVerbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Verbs'**
+  String get tabVerbs;
+
+  /// No description provided for @verbQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verb conjugation'**
+  String get verbQuizTitle;
+
+  /// No description provided for @verbSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verbs · v{version}'**
+  String verbSubtitle(int count, String version);
+
+  /// No description provided for @verbFeedbackPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'◐ Almost! The form is right, but the accent is wrong.\nCorrect: {answer}'**
+  String verbFeedbackPartial(String answer);
+
+  /// No description provided for @nextForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Next form →'**
+  String get nextForm;
+
+  /// No description provided for @verbFilterTense.
+  ///
+  /// In en, this message translates to:
+  /// **'Tense'**
+  String get verbFilterTense;
+
+  /// No description provided for @verbFilterVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get verbFilterVoice;
+
+  /// No description provided for @verbAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get verbAll;
+
+  /// No description provided for @tensePresent.
+  ///
+  /// In en, this message translates to:
+  /// **'present'**
+  String get tensePresent;
+
+  /// No description provided for @tenseImperfect.
+  ///
+  /// In en, this message translates to:
+  /// **'imperfect'**
+  String get tenseImperfect;
+
+  /// No description provided for @tenseFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'future'**
+  String get tenseFuture;
+
+  /// No description provided for @tenseAorist.
+  ///
+  /// In en, this message translates to:
+  /// **'aorist'**
+  String get tenseAorist;
+
+  /// No description provided for @voiceActive.
+  ///
+  /// In en, this message translates to:
+  /// **'active'**
+  String get voiceActive;
+
+  /// No description provided for @voiceMiddlePassive.
+  ///
+  /// In en, this message translates to:
+  /// **'middle/passive'**
+  String get voiceMiddlePassive;
+
+  /// No description provided for @voiceMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'middle'**
+  String get voiceMiddle;
+
+  /// No description provided for @voicePassive.
+  ///
+  /// In en, this message translates to:
+  /// **'passive'**
+  String get voicePassive;
+
+  /// No description provided for @moodIndicative.
+  ///
+  /// In en, this message translates to:
+  /// **'indicative'**
+  String get moodIndicative;
+
+  /// No description provided for @moodSubjunctive.
+  ///
+  /// In en, this message translates to:
+  /// **'subjunctive'**
+  String get moodSubjunctive;
+
+  /// No description provided for @moodImperative.
+  ///
+  /// In en, this message translates to:
+  /// **'imperative'**
+  String get moodImperative;
+
+  /// No description provided for @buildVerbForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form the {mood} {tense}, {voice}, {person} person {number}:'**
+  String buildVerbForm(
+      String tense, String voice, String mood, String number, String person);
 }
 
 class _AppLocalizationsDelegate

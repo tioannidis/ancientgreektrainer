@@ -46,10 +46,14 @@ void main() {
     await tester.pumpWidget(await buildApp());
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.ensureVisible(find.text('Prüfen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Prüfen'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Leider falsch'), findsOneWidget);
     expect(find.text('Nächstes Wort →'), findsOneWidget);
+    await tester.ensureVisible(find.text('Nächstes Wort →'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Nächstes Wort →'));
     await tester.pumpAndSettle();
     expect(find.text('Prüfen'), findsOneWidget);
@@ -60,6 +64,8 @@ void main() {
     await tester.pumpWidget(await buildApp());
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.ensureVisible(find.text('Prüfen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Prüfen'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Richtig'));
