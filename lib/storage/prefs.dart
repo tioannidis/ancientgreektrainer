@@ -8,6 +8,8 @@ import '../settings/app_settings.dart';
 class PrefsService {
   static const statsKey = 'greek_trainer_stats';
   static const errorsKey = 'greek_trainer_errors';
+  static const verbStatsKey = 'greek_trainer_verb_stats';
+  static const verbErrorsKey = 'greek_trainer_verb_errors';
   static const settingsKey = 'greek_trainer_settings';
 
   final SharedPreferences _p;
@@ -39,6 +41,33 @@ class PrefsService {
 
   Future<void> saveErrors(Map<String, double> e) =>
       _p.setString(errorsKey, jsonEncode(e));
+
+  Stats loadVerbStats() {
+    final raw = _p.getString(verbStatsKey);
+    if (raw == null) return Stats();
+    try {
+      return Stats.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return Stats();
+    }
+  }
+
+  Future<void> saveVerbStats(Stats s) =>
+      _p.setString(verbStatsKey, jsonEncode(s.toJson()));
+
+  Map<String, double> loadVerbErrors() {
+    final raw = _p.getString(verbErrorsKey);
+    if (raw == null) return {};
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      return m.map((k, v) => MapEntry(k, (v as num).toDouble()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveVerbErrors(Map<String, double> e) =>
+      _p.setString(verbErrorsKey, jsonEncode(e));
 
   AppSettings loadSettings() {
     final raw = _p.getString(settingsKey);

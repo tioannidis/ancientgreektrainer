@@ -151,5 +151,62 @@
   "decl3Sigma": "3rd decl. (σ-stem)",
   "decl3VowelIs": "3rd decl. (ι-stem)",
   "decl3VowelEus": "3rd decl. (ευ-stem)",
-  "decl3Nt": "3rd decl. (ντ-stem)"
+  "decl3Nt": "3rd decl. (ντ-stem)",
+  "tabNouns": "Nouns",
+  "tabVerbs": "Verbs",
+  "verbQuizTitle": "Verb conjugation",
+  "verbSubtitle": "{count} verbs · v{version}",
+  "@verbSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "verbFeedbackPartial": "◐ Almost! The form is right, but the accent is wrong.\nCorrect: {answer}",
+  "@verbFeedbackPartial": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "nextForm": "Next form →",
+  "verbFilterTense": "Tense",
+  "verbFilterVoice": "Voice",
+  "verbAll": "All",
+  "tensePresent": "present",
+  "tenseImperfect": "imperfect",
+  "tenseFuture": "future",
+  "tenseAorist": "aorist",
+  "voiceActive": "active",
+  "voiceMiddlePassive": "middle/passive",
+  "voiceMiddle": "middle",
+  "voicePassive": "passive",
+  "moodIndicative": "indicative",
+  "moodSubjunctive": "subjunctive",
+  "moodImperative": "imperative",
+  "buildVerbForm": "Form the {mood} {tense}, {voice}, {person} person {number}:",
+  "@buildVerbForm": {
+    "placeholders": {
+      "tense": {
+        "type": "String"
+      },
+      "voice": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  }
 }

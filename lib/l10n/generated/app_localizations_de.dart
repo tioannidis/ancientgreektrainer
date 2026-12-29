@@ -287,4 +287,74 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get decl3Nt => '3. Dekl. (ντ-Stamm)';
+
+  @override
+  String get tabNouns => 'Substantive';
+
+  @override
+  String get tabVerbs => 'Verben';
+
+  @override
+  String get verbQuizTitle => 'Verbkonjugation';
+
+  @override
+  String verbSubtitle(int count, String version) {
+    return '$count Verben · v$version';
+  }
+
+  @override
+  String verbFeedbackPartial(String answer) {
+    return '◐ Fast! Die Form stimmt, aber der Akzent ist falsch.\nRichtig: $answer';
+  }
+
+  @override
+  String get nextForm => 'Nächste Form →';
+
+  @override
+  String get verbFilterTense => 'Tempus';
+
+  @override
+  String get verbFilterVoice => 'Stimme';
+
+  @override
+  String get verbAll => 'Alle';
+
+  @override
+  String get tensePresent => 'Präsens';
+
+  @override
+  String get tenseImperfect => 'Imperfekt';
+
+  @override
+  String get tenseFuture => 'Futur';
+
+  @override
+  String get tenseAorist => 'Aorist';
+
+  @override
+  String get voiceActive => 'Aktiv';
+
+  @override
+  String get voiceMiddlePassive => 'Medium/Passiv';
+
+  @override
+  String get voiceMiddle => 'Medium';
+
+  @override
+  String get voicePassive => 'Passiv';
+
+  @override
+  String get moodIndicative => 'Indikativ';
+
+  @override
+  String get moodSubjunctive => 'Konjunktiv';
+
+  @override
+  String get moodImperative => 'Imperativ';
+
+  @override
+  String buildVerbForm(
+      String tense, String voice, String mood, String number, String person) {
+    return 'Bilde $mood $tense $voice – $person. Person $number:';
+  }
 }

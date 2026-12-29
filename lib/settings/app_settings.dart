@@ -6,6 +6,13 @@ import '../models/noun.dart';
 class AppSettings {
   Set<String> selectedDecl;
   List<GramCase> selectedCases;
+
+  /// IDs der Verb-Tempora (`present`, `imperfect`, `future`, `aorist`),
+  /// leer = alle (wird beim Umschalten nie leer gehalten).
+  Set<String> verbTenses;
+
+  /// IDs der Verb-Stimmen (`active`, `middlePassive`, `middle`, `passive`).
+  Set<String> verbVoices;
   bool includeArticle;
   bool showFullKeyboard;
   bool reverseMode;
@@ -17,6 +24,8 @@ class AppSettings {
   AppSettings({
     Set<String>? selectedDecl,
     List<GramCase>? selectedCases,
+    Set<String>? verbTenses,
+    Set<String>? verbVoices,
     this.includeArticle = false,
     this.showFullKeyboard = false,
     this.reverseMode = false,
@@ -25,7 +34,11 @@ class AppSettings {
     this.themeMode = ThemeMode.dark,
     this.language = systemLanguageCode,
   })  : selectedDecl = selectedDecl ?? {'1', '2', '3'},
-        selectedCases = selectedCases ?? GramCase.values.toList();
+        selectedCases = selectedCases ?? GramCase.values.toList(),
+        verbTenses = verbTenses ??
+            {'present', 'imperfect', 'future', 'aorist'},
+        verbVoices = verbVoices ??
+            {'active', 'middlePassive', 'middle', 'passive'};
 
   Locale? get locale =>
       language == systemLanguageCode ? null : Locale(language);
@@ -35,6 +48,15 @@ class AppSettings {
       if (selectedDecl.length > 1) selectedDecl.remove(d);
     } else {
       selectedDecl.add(d);
+    }
+  }
+
+  /// Verb-Filter umschalten; der letzte aktive Eintrag bleibt immer aktiv.
+  void toggleVerbFilter(Set<String> set, String id) {
+    if (set.contains(id)) {
+      if (set.length > 1) set.remove(id);
+    } else {
+      set.add(id);
     }
   }
 
@@ -49,6 +71,8 @@ class AppSettings {
   Map<String, dynamic> toJson() => {
         'selectedDecl': selectedDecl.toList(),
         'selectedCases': selectedCases.map((c) => c.id).toList(),
+        'verbTenses': verbTenses.toList(),
+        'verbVoices': verbVoices.toList(),
         'includeArticle': includeArticle,
         'showFullKeyboard': showFullKeyboard,
         'reverseMode': reverseMode,
@@ -78,6 +102,14 @@ class AppSettings {
               ?.map((e) => GramCaseX.fromId(e as String))
               .toList() ??
           GramCase.values.toList(),
+      verbTenses: (j['verbTenses'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toSet() ??
+          {'present', 'imperfect', 'future', 'aorist'},
+      verbVoices: (j['verbVoices'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toSet() ??
+          {'active', 'middlePassive', 'middle', 'passive'},
       includeArticle: j['includeArticle'] as bool? ?? false,
       showFullKeyboard: j['showFullKeyboard'] as bool? ?? false,
       reverseMode: j['reverseMode'] as bool? ?? false,

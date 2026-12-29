@@ -1,4 +1,5 @@
 import '../models/noun.dart';
+import '../models/verb.dart';
 import 'generated/app_localizations.dart';
 
 String caseName(AppLocalizations l10n, GramCase gramCase) => switch (gramCase) {
@@ -26,6 +27,26 @@ String genderName(AppLocalizations l10n, GramGender gender) =>
       GramGender.m => l10n.genderM,
       GramGender.f => l10n.genderF,
       GramGender.n => l10n.genderN,
+    };
+
+String tenseName(AppLocalizations l10n, VerbTense tense) => switch (tense) {
+      VerbTense.present => l10n.tensePresent,
+      VerbTense.imperfect => l10n.tenseImperfect,
+      VerbTense.future => l10n.tenseFuture,
+      VerbTense.aorist => l10n.tenseAorist,
+    };
+
+String voiceName(AppLocalizations l10n, VerbVoice voice) => switch (voice) {
+      VerbVoice.active => l10n.voiceActive,
+      VerbVoice.middlePassive => l10n.voiceMiddlePassive,
+      VerbVoice.middle => l10n.voiceMiddle,
+      VerbVoice.passive => l10n.voicePassive,
+    };
+
+String moodName(AppLocalizations l10n, VerbMood mood) => switch (mood) {
+      VerbMood.indicative => l10n.moodIndicative,
+      VerbMood.subjunctive => l10n.moodSubjunctive,
+      VerbMood.imperative => l10n.moodImperative,
     };
 
 String declensionLabel(AppLocalizations l10n, String type) =>

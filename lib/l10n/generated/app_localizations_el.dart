@@ -298,4 +298,74 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get decl3Nt => '3η κλίση (ντ-θέμα)';
+
+  @override
+  String get tabNouns => 'Ουσιαστικά';
+
+  @override
+  String get tabVerbs => 'Ρήματα';
+
+  @override
+  String get verbQuizTitle => 'Κλίση ρημάτων';
+
+  @override
+  String verbSubtitle(int count, String version) {
+    return '$count ρήματα · v$version';
+  }
+
+  @override
+  String verbFeedbackPartial(String answer) {
+    return '◐ Σχεδόν! Ο τύπος είναι σωστός, αλλά ο τόνος είναι λάθος.\nΣωστό: $answer';
+  }
+
+  @override
+  String get nextForm => 'Επόμενος τύπος →';
+
+  @override
+  String get verbFilterTense => 'Χρόνος';
+
+  @override
+  String get verbFilterVoice => 'Φωνή';
+
+  @override
+  String get verbAll => 'Όλα';
+
+  @override
+  String get tensePresent => 'ενέστωτας';
+
+  @override
+  String get tenseImperfect => 'παρατατικός';
+
+  @override
+  String get tenseFuture => 'μέλλοντας';
+
+  @override
+  String get tenseAorist => 'αόριστος';
+
+  @override
+  String get voiceActive => 'ενεργητική';
+
+  @override
+  String get voiceMiddlePassive => 'μέση-παθητική';
+
+  @override
+  String get voiceMiddle => 'μέση';
+
+  @override
+  String get voicePassive => 'παθητική';
+
+  @override
+  String get moodIndicative => 'οριστική';
+
+  @override
+  String get moodSubjunctive => 'υποτακτική';
+
+  @override
+  String get moodImperative => 'προστακτική';
+
+  @override
+  String buildVerbForm(
+      String tense, String voice, String mood, String number, String person) {
+    return 'Σχημάτισε $mood $tense, $voice φωνή, $personο πρόσωπο, $number:';
+  }
 }
